@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10162c">
+  <meta name="description" content="Harry Linfeng Hu, PhD candidate in chemistry at USC. Computational biophysics, enzyme engineering and small-molecule drug discovery. Research, publications and CV.">
+  <meta name="author" content="Harry Linfeng Hu">
+  <title>Harry Linfeng Hu · Computational Chemistry &amp; Biophysics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121e40'/%3E%3Cpath fill='%23ffda91' d='M32 5 Q34 29 58 32 Q34 34 32 59 Q30 34 6 32 Q30 29 32 5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="preview.css" id="preview-sizes">
+  <link rel="preload" as="image" href="room.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="props.webp">
+  <script defer src="scene.js"></script>
+  <script defer src="research.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <main id="stage" data-room="study">
+    <div id="view">
+      <div id="world" aria-label="A lamp-lit study overlooking Los Angeles at dusk">
+        <div class="plane" id="horizon" aria-hidden="true">
+          <div class="night-paint"></div>
+          <div class="glass"><div id="vista"><div class="extension"></div></div></div>
+          <svg class="air" viewBox="0 0 1672 941" focusable="false">
+            <defs>
+              <linearGradient id="gauze" x1=".7" y1=".1" x2=".3" y2="1">
+                <stop offset="0" stop-color="#b4c5ff" stop-opacity="0"/>
+                <stop offset=".63" stop-color="#ffdbc6" stop-opacity=".27"/>
+                <stop offset="1" stop-color="#818cd7" stop-opacity=".11"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#gauze)">
+              <path class="fold-one" d="M729 0Q690 293 469 478Q370 566 317 650Q344 662 385 663Q442 554 499 497Q693 298 729 0"/>
+              <path class="fold-two" d="M762 0Q722 285 617 452Q560 558 613 675Q589 685 563 681Q510 557 595 442Q704 290 762 0"/>
+            </g>
+          </svg>
+        </div>
+        <div class="plane" id="east" aria-hidden="true"></div>
+        <div class="plane" id="bookcase" aria-hidden="true">
+          <div class="upper-bay"></div><div class="lower-bay"></div>
+          <div class="filler upper-left"></div><div class="filler upper-right"></div>
+          <div class="filler lower-left"></div><div class="filler lower-right"></div>
+          <div class="case-post"></div>
+        </div>
+        <div class="plane ledge" id="upper-board" aria-hidden="true"></div>
+        <div class="plane edge" id="upper-lip" aria-hidden="true"></div>
+        <div class="plane ledge" id="lower-board" aria-hidden="true"></div>
+        <div class="plane edge" id="lower-lip" aria-hidden="true"></div>
+        <nav class="plane subject" id="bindings" aria-label="Books in publication order" inert></nav>
+        <div class="plane subject" id="notepads" inert>
+          <a class="volume notebook" href="#work/writing" aria-label="Writing · TBD"><span></span></a>
+          <a class="volume tools" href="#work/tools" aria-label="Tools · TBD"><span></span></a>
+        </div>
+        <div class="plane" id="table" aria-hidden="true"></div>
+        <div class="plane contact lamp-contact" id="lamp-base" aria-hidden="true"></div>
+        <div class="plane prop" id="lamp" aria-hidden="true"><i class="radiance"></i></div>
+        <div class="plane contact" id="mug-base" aria-hidden="true"></div>
+        <div class="plane prop" id="mug" aria-hidden="true"></div>
+        <div class="plane contact device-contact" id="mac-shadow" aria-hidden="true"></div>
+        <div class="plane" id="chassis" aria-hidden="true"></div>
+        <div class="plane" id="left-edge" aria-hidden="true"></div>
+        <div class="plane" id="front-edge" aria-hidden="true"></div>
+        <div class="plane" id="keyboard" aria-hidden="true">
+          <div class="hinge"></div><div class="keys"></div>
+          <div class="trackpad"></div>
+        </div>
+        <div class="plane subject" id="display" inert>
+          <a class="screen" href="#research/perspective" aria-label="Read the research essay, How does theory travel across scales?">
+            <span class="protein" aria-hidden="true"></span>
+            <span class="screen-copy">
+              <span class="kicker">Research</span>
+              <span class="screen-title">How does theory<br>travel across scales?</span>
+              <span class="read-link">Read the essay <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </div>
+        <div class="plane contact card-contact" id="card-shadow" aria-hidden="true"></div>
+        <div class="plane plinth" id="card-side" aria-hidden="true"></div>
+        <div class="plane plinth" id="card-top" aria-hidden="true"></div>
+        <div class="plane" id="card-easel" aria-hidden="true"></div>
+        <div class="plane subject" id="card" inert>
+          <a class="business volume" href="#about/bio" aria-label="Open biography">
+            <span>Harry Linfeng Hu</span><i aria-hidden="true"></i>
+            <em>Computational Chemistry &amp; Biophysics</em>
+          </a>
+        </div>
+        <div class="plane plinth" id="card-foot" aria-hidden="true"></div>
+        <div class="plane prop" id="journal" aria-hidden="true"></div>
+        <div class="plane prop" id="chair" aria-hidden="true"></div>
+        <div class="plane" id="motes" aria-hidden="true"></div>
+      </div>
+      <div id="hotspots" inert>
+        <a href="#research" class="spot computer" aria-label="Explore research on the laptop"><i aria-hidden="true"></i></a>
+        <a href="#publications" class="spot journals" aria-label="Browse publications on the upper shelf"><i aria-hidden="true"></i></a>
+        <a href="#work" class="spot notebooks" aria-label="Writing and Tools · TBD"><i aria-hidden="true"></i></a>
+        <a href="#about" class="spot nameplate" aria-label="About Harry Linfeng Hu"><i aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div id="shade" aria-hidden="true"></div>
+    <section id="cover" aria-label="The study">
+      <header>
+        <h1>Harry Linfeng Hu</h1>
+        <p>Computational Chemistry &amp; Biophysics<br>University of Southern California</p>
+      </header>
+      <nav id="chapters" aria-label="Chapters">
+        <i aria-hidden="true"></i>
+        <a href="#research" class="chosen">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#work">Writing &amp; Tools</a>
+        <a href="#about">About</a>
+      </nav>
+      <nav id="quick" aria-label="Quick links">
+        <a href="#about/cv">CV</a><a href="#about/contact">Contact</a>
+      </nav>
+      <a id="feature" href="#research/perspective">
+        <span class="kicker">Research perspective</span>
+        <span>How does theory travel<br class="optional"> across scales?</span>
+      </a>
+    </section>
+    <section id="inside" hidden>
+      <nav aria-label="Scene navigation" id="toolbar">
+        <a class="return" href="#study" aria-label="Return to the study"><span aria-hidden="true">‹</span> Study</a>
+        <div class="tabs">
+          <a href="#research">Research</a><a href="#publications">Publications</a>
+          <a href="#work">Writing &amp; Tools</a><a href="#about">About</a>
+        </div>
+      </nav>
+      <div class="index">
+        <h2 id="chapter-title"></h2>
+        <p id="teaser">Follow one oxygen atom from a chemical bond to a folded protein. What do we keep as we change scales?</p>
+        <nav id="choices" aria-labelledby="chapter-title"></nav>
+        <div id="collection"><span></span><button type="button" hidden></button></div>
+      </div>
+    </section>
+    <div id="turn" aria-hidden="true"><span></span><i>✦</i></div>
+    <div class="sr" role="status" id="announcement"></div>
+  </main>
+  <template id="biography">
+    <div class="bio-layout">
+      <div class="bio-story">
+        <p>I’m a PhD candidate in chemistry at the University of Southern California. My research spans biophysics and computational biology.</p>
+        <p>Even when we know how individual atoms interact, it’s hard to predict how fast an enzyme will work or how tightly a molecule will bind to a protein.</p>
+        <p class="bio-thought">For me, computation is how theory travels across scales.</p>
+        <p>I combine statistical models of protein sequences with molecular simulations to study how changes in a protein affect catalysis and binding.</p>
+      </div>
+      <aside aria-label="My approach to computational biophysics">
+        <h3>Foundations</h3>
+        <ul>
+          <li>Condensed matter and solid-state physics</li>
+          <li>Statistical physics</li>
+          <li>Quantum mechanics</li>
+          <li>Chemical bonding</li>
+        </ul>
+        <h3>Structure &amp; symmetry</h3>
+        <ul><li>Group theory</li><li>Crystallography</li></ul>
+      </aside>
+      <p class="bio-interests">I’m especially interested in rational drug design and in machine learning models that help research teams decide which compounds to synthesize and test next.</p>
+    </div>
+    <footer><a href="#research/perspective">Research</a><a href="#about/cv">CV</a><a href="#about/contact">Contact</a></footer>
+  </template>
+  <template id="essay">
+    <p class="opening">I can measure a bond length in a single structure. How do I get from the forces between atoms to the fraction of time a peptide spends in a helix?</p>
+    <figure data-illustration="scale" aria-label="Explore four scales of ubiquitin">
+      <div class="scale-plate">
+        <div class="scale-body">
+          <div class="specimen">
+            <canvas id="model" tabindex="0" role="img" aria-label="Ubiquitin in three dimensions" aria-describedby="rotate-tip stage-note"></canvas>
+            <svg class="guides" aria-hidden="true"></svg>
+            <button type="button" class="reset-view" aria-label="Reset the viewing angle" title="Reset the viewing angle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.2 8.2 0 1 1 2.4 7"/></svg></button>
+            <span id="rotate-tip">Drag to rotate<span> · Arrow keys</span></span>
+          </div>
+          <div class="scale-note">
+            <div class="folio-no"><span id="level-no">04</span><i></i> Ubiquitin</div>
+            <h3 id="level-title">The folded protein</h3>
+            <p id="stage-note" role="status" aria-atomic="true"></p>
+            <button type="button" class="tour"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3L15 9 5 15Z"/></svg><span>Play from atoms</span></button>
+          </div>
+        </div>
+        <div class="scale-controls">
+          <div class="scale-rail">
+            <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+            <input id="magnify" type="range" min="0" max="300" step="1" value="300" aria-label="Scale from atoms to the whole protein" aria-describedby="scale-hint">
+          </div>
+          <div class="scale-names"><button type="button">Atoms</button><button type="button">Residue</button><button type="button">Peptide</button><button type="button">Protein</button></div>
+        </div>
+      </div>
+      <figcaption id="scale-hint">Drag the slider or choose a scale to follow the oxygen at Ala28. All four views come from one crystal structure of ubiquitin, <a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener noreferrer">PDB 1UBQ ↗</a>.</figcaption>
+    </figure>
+    <h3>Why stop at the peptide?</h3>
+    <p>The twelve amino acid residues in gold form a helix in ubiquitin. Imagine taking that stretch of the polypeptide chain out of the protein and putting it in water. How much of its shape would it keep on its own?</p>
+    <p>A peptide is interesting in its own right. With a cyclic peptide, for example, joining the ends of the chain changes which shapes it can adopt. Even a small ring may have several ways to fold. Which are common, and which are rare?</p>
+    <p>This is where computation comes in for me. A molecular model lets me assign an energy to an arrangement of atoms. Statistical physics tells me how those energies relate to the populations of different shapes at equilibrium. The hard part is finding enough of those arrangements to make a reliable prediction.</p>
+    <h3>What can I leave out?</h3>
+    <p>To see how ubiquitin folds back on itself, I can keep just one point per residue, the alpha carbon. Which residues are far apart along the chain but close in space?</p>
+    <figure data-illustration="distances" aria-label="Explore distances within the same folded protein">
+      <div class="map-plate">
+        <div class="matrix-wrap">
+          <canvas id="matrix" tabindex="0" role="img" aria-label="Alpha-carbon distance map for ubiquitin. Use arrow keys to choose two residues." aria-describedby="map-caption"></canvas>
+          <div class="map-key"><span>0</span><i></i><span>30+ Å</span></div>
+        </div>
+        <div class="map-note">
+          <canvas id="trace" role="img" aria-label="The selected residues in the fold"></canvas>
+          <div class="pair-reading" role="status" aria-atomic="true">
+            <h4 id="pair-name"></h4>
+            <div id="pair-distance"></div>
+          </div>
+          <p id="pair-note"></p>
+        </div>
+        <div class="pair-choices">
+          <button type="button" data-pair="23,24">Neighbors</button>
+          <button type="button" data-pair="23,52">Across the fold</button>
+          <button type="button" data-pair="1,76">Chain ends</button>
+        </div>
+      </div>
+      <figcaption id="map-caption">Pick a square on the distance map or use the arrow keys. Both axes run from residue 1 to 76. Dark squares indicate short distances between alpha carbons. The blue path traces the chain between the two marked positions.</figcaption>
+    </figure>
+    <p>The oxygen we started with has disappeared. I can still trace the fold, but I can no longer read the length of that carbonyl bond from the map.</p>
+    <h3>From a structure to an experiment</h3>
+    <p>In my own work, I move in both directions. Patterns across protein sequences can draw my attention to a particular residue. To understand what changing it might do, I turn back to molecular simulations and look at the atoms around it.</p>
+    <p>In small-molecule drug discovery, I’m interested in how a chemical change shifts the balance between bound and unbound states. In enzyme engineering, I want to know how a change in sequence affects the rate of a reaction. An equilibrium population alone can’t tell me how fast a reaction will go.</p>
+    <p>One test I care about for a machine learning model is practical. Would its predictions change which compound a chemist makes next, or which enzyme variant a team tests first?</p>
+    <h3>Which distinctions should a model preserve?</h3>
+    <p>Rotate the entire protein and the distance map stays the same. The distances are independent of how I orient the molecule on a screen. The absence of the carbonyl oxygen has a different origin. I chose to leave it out.</p>
+    <p>I’m still learning how to think about symmetry. When a model treats two situations as equivalent, is that equivalence a property of the physics, or a consequence of the way I chose to describe it?</p>
+    <details class="source-notes">
+      <summary>Structure and reading notes</summary>
+      <p>Both figures use chain A of <a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener noreferrer">1UBQ</a>, the 1.8 Å X-ray structure reported by <a href="https://doi.org/10.1016/0022-2836(87)90679-6" target="_blank" rel="noopener noreferrer">Vijay-Kumar, Bugg and Cook (1987)</a>. Distances are calculated from the deposited coordinates. The ribbon follows a smoothed alpha-carbon trace. The peptide view keeps residues 23–34 in their crystallographic positions. The dotted lines mark backbone O···N pairs four residues apart. The isolated peptide and ring are thought experiments. The four views show one structure at different scales, without simulating folding.</p>
+      <p>Further reading on <a href="https://pubmed.ncbi.nlm.nih.gov/32786420/" target="_blank" rel="noopener noreferrer">cyclic peptide conformations</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/23034761/" target="_blank" rel="noopener noreferrer">coarse-grained models</a>.</p>
+    </details>
+    <footer><a href="#about/bio">Biography</a><a href="#publications">Publications</a><a href="#about/cv">CV</a></footer>
+  </template>
+  <template id="vita">
+    <div class="cv-intro">
+      <div class="cv-person">
+        <p>PhD Candidate in Chemistry, University of Southern California</p>
+        <p class="cv-contact">Los Angeles, CA <a href="mailto:hulinfen@usc.edu">hulinfen@usc.edu</a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/LinfengHarryHu">GitHub ↗</a></p>
+      </div>
+      <div class="pdf-links">
+        <a data-cv href="harry_linfeng_hu_cv.pdf" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+        <a data-cv href="harry_linfeng_hu_cv.pdf" download="Harry_Linfeng_Hu_CV.pdf">Download CV ↓</a>
+        <span>2 pages</span>
+      </div>
+    </div>
+    <section class="cv-section">
+      <h3>Research interests</h3>
+      <ul class="cv-interests">
+        <li>Computational Enzymology</li>
+        <li>Molecular Recognition and Binding Thermodynamics</li>
+        <li>Computational Drug Discovery</li>
+        <li>Statistical Biophysics and Protein Evolution</li>
+      </ul>
+    </section>
+    <section class="cv-section">
+      <h3>Education</h3>
+      <div class="cv-entry">
+        <h4>University of Southern California</h4><span>Aug 2024 – Present</span>
+        <p>PhD in Chemistry (in progress), advised by Prof. Arieh Warshel</p>
+      </div>
+      <div class="cv-entry">
+        <h4>University of California, Berkeley</h4><span>Aug 2023 – May 2024</span>
+        <p>Global Scholars Program, Department of Molecular and Cell Biology</p>
+      </div>
+      <div class="cv-entry">
+        <h4>The Chinese University of Hong Kong, Shenzhen</h4><span>Sep 2020 – May 2024</span>
+        <p>BSc in Bioinformatics</p>
+      </div>
+    </section>
+    <section class="cv-section">
+      <h3>Research experience</h3>
+      <div class="cv-entry">
+        <h4>University of Southern California</h4><span>Los Angeles, CA</span>
+        <p><em>Doctoral Researcher, Warshel Group</em></p>
+        <ul>
+          <li>Combine maximum entropy (MaxEnt) models of protein sequences with kinetic data to study how mutations affect enzyme turnover and catalytic efficiency.</li>
+          <li>Estimate enzyme–ligand binding free energies with PDLD/S-LRA in MOLARIS.</li>
+          <li>Co-designed a study of drug resistance in viral proteases, linking evolutionary constraints to inhibitor binding and catalysis.</li>
+          <li>Compared kinesin MaxEnt scores with predicted stability and measured motor speed.</li>
+        </ul>
+      </div>
+      <div class="cv-entry">
+        <h4>University of California, Berkeley</h4><span>Berkeley, CA</span>
+        <p><em>Undergraduate Research Assistant, Prof. Michael Rapé’s laboratory</em></p>
+        <ul><li>Contributed to a study of tau aggregation in Alzheimer’s disease and trained in molecular and cell biology under Dr. Danielle M. Garshott.</li></ul>
+      </div>
+      <div class="cv-entry">
+        <h4>The Chinese University of Hong Kong, Shenzhen</h4><span>Shenzhen, China</span>
+        <p><em>Research Assistant, Prof. Chen Bai’s group</em></p>
+        <ul>
+          <li>Simulated GPR183 activation, G protein binding, and GDP release.</li>
+          <li>Calculated binding energies for SARS-CoV-2 spike protein–antibody complexes.</li>
+        </ul>
+      </div>
+      <div class="cv-entry cv-role">
+        <h4>Research Intern, Prof. Hsien-Da Huang’s group</h4><span>May–Sep 2022</span>
+        <ul><li>Evaluated BERT and capsule networks for drug–target prediction.</li></ul>
+      </div>
+      <div class="cv-entry cv-role">
+        <h4>Research Intern, Prof. Xi Zhu’s group</h4><span>Dec 2020 – Dec 2021</span>
+        <ul><li>Curated polymer data for machine learning and reviewed AI applications in perovskite research.</li></ul>
+      </div>
+    </section>
+    <section class="cv-section">
+      <h3>Peer-reviewed publications</h3>
+      <ol id="cv-papers"></ol>
+    </section>
+    <section class="cv-section">
+      <h3>Scientific software and skills</h3>
+      <p>Built a Python workflow to compare model predictions with published activity and stability data for 11 enzyme systems.</p>
+      <dl>
+        <dt>Programming</dt><dd>Python, R, Bash, PyTorch</dd>
+        <dt>Scientific computing</dt><dd>Linux, Slurm</dd>
+        <dt>Molecular modeling</dt><dd>MOLARIS, GROMACS, Gaussian, AutoDock Vina</dd>
+      </dl>
+    </section>
+    <section class="cv-section">
+      <h3>Fellowships and honors</h3>
+      <ul class="cv-honors">
+        <li>Dornsife Fellowship, University of Southern California <span>2024</span></li>
+        <li>Alumni Fellowship, University of Southern California <span>2024</span></li>
+        <li>Dean’s List, The Chinese University of Hong Kong, Shenzhen <span>2022–2023</span></li>
+      </ul>
+    </section>
+    <section class="cv-section">
+      <h3>Teaching</h3>
+      <p>Teaching Assistant, CHEM 105b Laboratory, University of Southern California</p>
+    </section>
+    <footer><a href="#publications">Publications</a><a href="#about/contact">Contact</a><button type="button" id="cv-start">Back to top ↑</button></footer>
+  </template>
+  <template id="contact-card">
+    <p>Department of Chemistry<br>University of Southern California<br>Los Angeles, CA</p>
+    <div class="mail"><a href="mailto:hulinfen@usc.edu">hulinfen@usc.edu</a>
+      <button type="button" id="copy-email">Copy email</button></div>
+    <span role="status" id="copy-status"></span>
+    <footer><a href="https://github.com/LinfengHarryHu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#publications">Publications</a><a href="#about/cv">CV</a></footer>
+  </template>
+  <template id="pending">
+    <p class="tbd">TBD</p>
+  </template>
+  <noscript><p>Enable JavaScript to explore the study. <a href="harry_linfeng_hu_cv.pdf">Open Harry’s CV</a> or <a href="mailto:hulinfen@usc.edu">email Harry</a>.</p></noscript>
+  <dialog aria-labelledby="page-title" id="reader">
+    <div class="sheet">
+      <form method="dialog"><span class="kicker" id="reader-category"></span><select id="cv-jump" aria-label="Jump to a CV section" hidden></select><button aria-label="Close" title="Close">×</button></form>
+      <article tabindex="0" aria-labelledby="page-title"></article>
+    </div>
+  </dialog>
+</body>
+</html>
