@@ -6,6 +6,22 @@ function makeStudy(stage,motion,scenes) {
   // Small encodings are already available in the linked preview stylesheet.
   // Each full texture replaces its own preview after decoding. The offline
   // document embeds the six full encodings directly and skips this step.
+  // A decode completing during a flight must not invalidate every texture
+  // using that variable. Queue full-size upgrades until the camera rests.
+  const decoded=new Set();
+  let upgrades=0;
+  function swapArtwork(){
+    upgrades=0;
+    if(!decoded.size||stage.classList.contains('moving'))return;
+    world.classList.add(...decoded);
+    decoded.clear();
+  }
+  function scheduleArtwork(){
+    if(!decoded.size)return;
+    if(document.hidden){swapArtwork();return}
+    if(!upgrades)upgrades=requestAnimationFrame(swapArtwork);
+  }
+
   if(document.getElementById('preview-sizes')){
     const style=getComputedStyle(document.documentElement);
     const lead={about:'room',research:'ribbon',publications:'volumes',work:'folios'}[location.hash.slice(1).split('/')[0]];
@@ -13,7 +29,7 @@ function makeStudy(stage,motion,scenes) {
       const im=new Image();
       im.fetchPriority=key===lead||key==='room'?'high':key==='props'?'auto':'low';
       im.src=style.getPropertyValue('--'+key).trim().slice(4,-1).replace(/["']/g,'');
-      im.decode().then(()=>world.classList.add('full-'+key)).catch(()=>{ /* Keep the small encoding available. */ });
+      im.decode().then(()=>{decoded.add('full-'+key);scheduleArtwork()}).catch(()=>{ /* Keep the small encoding available. */ });
     }
   }
   const clamp = (a,x,b) => Math.max(a,Math.min(x,b));
@@ -36,6 +52,15 @@ function makeStudy(stage,motion,scenes) {
     el.before(pivot);
     pivot.append(el);
     const obj={id,el,pivot,width,height,p,u,v,visible:true};
+    if(['horizon','east','table','journal'].includes(id)){
+      const art=document.createElement('div');
+      art.className='paint';
+      art.style.width=width+'px';art.style.height=height+'px';
+      art.append(...el.childNodes);
+      el.appendChild(art);
+      el.classList.add('windowed');
+      obj.art=art;
+    }
     planes.push(obj);
     return obj;
   }
@@ -96,7 +121,6 @@ function makeStudy(stage,motion,scenes) {
   panel('left-edge',add(add(chassis,computer.u,-machineWidth/2),down,3.2),
     154,6.5,computer.front,down,4);
   const lid=anchored(hinge,151,.19,computer);
-  const device=['#keyboard','#chassis','#front-edge','#left-edge','#display'].map($);
   const screen=panel('display',lid.center,machineWidth,151,computer.u,lid.v,6);
 
   // A folded card with a walnut foot, next to the keyboard and closer to the viewer.
@@ -145,7 +169,7 @@ function makeStudy(stage,motion,scenes) {
   // Sparkles belong to the distant view, beyond the window frame.
   const far=2350;
   const vista=$('#vista');
-  const glass=[$('#horizon'),$('#east')];
+
   const lights=[[947,550],[1000,500],[1168,548],[865,574],[1076,596],[797,592],
     [1132,568],[973,516],[980,514],[995,515],[1003,518],[1186,537],[1232,564],
     [1280,534],[1375,599],[1057,580],[1093,521],[1539,621],[1006,562],[990,578]];
@@ -154,12 +178,12 @@ function makeStudy(stage,motion,scenes) {
     light.style.cssText=`left:${x}px;top:${y}px;animation-delay:${-i*.83}s;animation-duration:${3+i%5}s`;
     vista.append(light);
   });
-  function aperture(eye,focus) {
+  function aperture(eye) {
     // A ray from the distant view crosses the glass at this fraction of its depth.
     const k=(wall-eye[2])/(far-eye[2]);
     const move=(1-k)*lens/wall;
     vista.style.transform=`translate(${move*eye[0]}px,${move*eye[1]}px) scale(${k*far/wall})`;
-    for(const pane of glass)pane.style.setProperty('--depth',focus.toFixed(3));
+
   }
   const rows=[
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -181,6 +205,7 @@ function makeStudy(stage,motion,scenes) {
   const names=Object.keys(targets);
   for (const name of names) targets[name].hot=$('.spot[href="#'+name+'"]');
 
+  const deskPaint=$('#table .paint'),monitor=$('#display'),nameplate=$('#card'),books=$('#bindings');
   const narrow = matchMedia('(max-aspect-ratio: 1/1), (max-width: 640px) and (min-height: 520px)');
   let width,height,base,still,flight,inset=0,raf=0,settled='study',layoutKey;
   function measure() {
@@ -194,7 +219,6 @@ function makeStudy(stage,motion,scenes) {
     view.style.setProperty('--edge',clamp(0,yPad/s*1.6,portrait?66:105)+'px');
     inset=xPad>.5?xPad:0;
     if(!inset)world.style.maskImage='';
-    view.style.setProperty('--smooth',clamp(.55,.76/(s*window.devicePixelRatio),4).toFixed(2));
     base={eye:[0,0,0],yaw:0,pitch:0,cx:width/2,cy:height/2+(py-H/2)*s,f:lens*s};
     // Keep the entire laptop hit area below the toolbar on landscape phones.
     const guard=clamp(0,(540-height)/220,1);
@@ -280,6 +304,49 @@ function makeStudy(stage,motion,scenes) {
   // Treat equivalent forward and reverse paths identically even when their
   // interpolation order differs in the last floating-point bits.
   const fixed=x=>Math.round(x*1e9)/1e9;
+  // Intersect a paint surface with the camera frustum in its own coordinates.
+  // A desk corner may cross the eye plane. Dividing its height by w before
+  // clipping would put an invisible corner millions of pixels off screen.
+  function crop(plane,p,a,b) {
+    const w=plane.width,h=plane.height;
+    let poly=[[0,0],[w,0],[w,h],[0,h]];
+    function cut(c,u,v){
+      if(!poly.length)return;
+      const result=[];
+      let last=poly.at(-1),d=c+last[0]*u+last[1]*v;
+      for(const point of poly){
+        const e=c+point[0]*u+point[1]*v;
+        if((d<0)!==(e<0)){
+          const t=d/(d-e);
+          result.push([mix(last[0],point[0],t),mix(last[1],point[1],t)]);
+        }
+        if(e>=0)result.push(point);
+        d=e;last=point;
+      }
+      poly=result;
+    }
+    const margin=22;
+    cut(p[2]-1,a[2],b[2]);
+    for(const [axis,limit,sign] of [[0,-margin,1],[0,width+margin,-1],[1,-margin,1],[1,height+margin,-1]]){
+      cut(sign*(p[axis]-limit*p[2]),sign*(a[axis]-limit*a[2]),sign*(b[axis]-limit*b[2]));
+    }
+    if(!poly.length)return null;
+    let x0=w,x1=0,y0=h,y1=0;
+    for(const [x,y] of poly){x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)}
+    // Quantize outwards so small changes can reuse the same source crop.
+    const tile=plane.id==='table'?2:plane.id==='journal'?8:16;
+    const left=Math.floor(x0/tile)*tile,top=Math.floor(y0/tile)*tile;
+    const right=Math.min(w,Math.ceil(x1/tile)*tile),bottom=Math.min(h,Math.ceil(y1/tile)*tile);
+    if(right<=left||bottom<=top)return null;
+    if(plane.left!==left||plane.top!==top||plane.right!==right||plane.bottom!==bottom){
+      Object.assign(plane,{left,top,right,bottom});
+      plane.el.style.width=right-left+'px';
+      plane.el.style.height=bottom-top+'px';
+      plane.art.style.left=-left+'px';
+      plane.art.style.top=-top+'px';
+    }
+    return p.map((v,i)=>v+a[i]*left+b[i]*top);
+  }
   function draw(pose) {
     still=pose;
     const eye=pose.eye.map(fixed);
@@ -304,17 +371,20 @@ function makeStudy(stage,motion,scenes) {
       const dx=plane.width, dy=plane.height;
       const mid=p.map((v,i)=>v+(a[i]*dx+b[i]*dy)/2);
       const outside=(i,k,dir)=>dir*(p[i]-k*p[2])+Math.max(0,dir*(a[i]-k*a[2])*dx)+Math.max(0,dir*(b[i]-k*b[2])*dy)<0;
-      const off=mid[2]<3||outside(0,-90,1)||outside(0,width+90,-1)||outside(1,-80,1)||outside(1,height+80,-1);
+      const rejected=(!plane.art&&mid[2]<3)||outside(0,-90,1)||outside(0,width+90,-1)||outside(1,-80,1)||outside(1,height+80,-1);
+      const origin=rejected?null:plane.art?crop(plane,p,a,b):p;
+      const off=!origin;
       if(plane.visible===off){
         plane.visible=!off;
         plane.el.style.visibility=off?'hidden':'';
+        if(off)plane.el.style.transform='none';
       }
       if(off)continue;
       const joint=plane.id==='table'?deskBack:plane.id==='horizon'||plane.id==='east'?wallCenter:
         plane.reference&&project(plane.reference);
       const ref=joint&&joint[2]>3?joint:mid;
       const d=ref[2],x=ref[0]/d,y=ref[1]/d;
-      const m=[a[0]/d,a[1]/d,0,a[2]/d,b[0]/d,b[1]/d,0,b[2]/d,0,0,1,0,p[0]/d,p[1]/d,0,p[2]/d];
+      const m=[a[0]/d,a[1]/d,0,a[2]/d,b[0]/d,b[1]/d,0,b[2]/d,0,0,1,0,origin[0]/d,origin[1]/d,0,origin[2]/d];
       plane.matrix=m;
       const local=m.slice();
       for(const i of [0,4,12]){
@@ -331,20 +401,19 @@ function makeStudy(stage,motion,scenes) {
       const fade=pad+Math.min(height*.113,width*.057);
       world.style.maskImage=`linear-gradient(90deg,transparent ${pad}px,#000 ${fade}px,#000 calc(100% - ${fade}px),transparent calc(100% - ${pad}px))`;
     }
-    const focus=step(100,778,eye[2]);
+
     const near=step(280,805,eye[2]);
     if(narrow.matches)view.style.setProperty('--drop',step(64,618,eye[2]).toFixed(4));
-    aperture(eye,focus);
-    $('#table').style.setProperty('--depth',near.toFixed(4));
+    aperture(eye);
+    deskPaint.style.setProperty('--depth',near.toFixed(3));
     const shift=pose.monitor||0;
-    $('#display').style.setProperty('--near',shift.toFixed(3));
-    $('#display').style.setProperty('--copy',step(.52,1,shift).toFixed(3));
-    const defocus=(focus*(1-shift)).toFixed(3);
-    for(const part of device)part.style.setProperty('--defocus',defocus);
-    $('#card').style.setProperty('--near',step(125,635,eye[2]).toFixed(3));
+    monitor.style.setProperty('--near',shift.toFixed(3));
+    monitor.style.setProperty('--copy',step(.52,1,shift).toFixed(3));
+
+    nameplate.style.setProperty('--near',step(125,635,eye[2]).toFixed(3));
     const crisp=step(80,548,eye[2]).toFixed(3);
-    $('#bindings').style.setProperty('--type',crisp);
-    $('#notepads').style.setProperty('--type',crisp);
+    books.style.setProperty('--type',crisp);
+
   }
   function placeTargets() {
     for(const key of names){
@@ -379,6 +448,7 @@ function makeStudy(stage,motion,scenes) {
     access(name);
     stage.classList.remove('moving');
     delete stage.dataset.to;
+    scheduleArtwork();
   }
   function finish(){
     if(!flight)return;
@@ -391,8 +461,9 @@ function makeStudy(stage,motion,scenes) {
   function tick(time) {
     if(!flight)return;
     const trip=flight;
+    // Limit travel per presented frame after a tab switch or a slow paint.
     if(!trip.last)trip.last=time;
-    trip.q=clamp(0,trip.q+trip.direction*(time-trip.last)/trip.duration,1);
+    trip.q=clamp(0,trip.q+trip.direction*Math.min(34,Math.max(0,time-trip.last))/trip.duration,1);
     trip.last=time;
     if(motion.matches||(trip.direction>0?trip.q>=1:trip.q<=0)){
       finish();
@@ -450,6 +521,10 @@ function makeStudy(stage,motion,scenes) {
   new ResizeObserver(resize).observe(view);
   window.addEventListener('resize',resize);
   narrow.addEventListener('change',resize);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)finish();
+    scheduleArtwork();
+  });
   motion.addEventListener('change',()=>{if(motion.matches)finish()});
   return {move,finish};
 }
